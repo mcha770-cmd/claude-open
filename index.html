@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>פותח את Claude</title>
+<style>body{font-family:Rubik,Arial,sans-serif;background:#f5faf6;color:#161d19;text-align:center;padding:12vh 20px;line-height:1.6}
+a{display:inline-block;border:1px solid #1d6b54;border-radius:24px;padding:12px 22px;margin:8px;font-weight:700;text-decoration:none;color:#1d6b54}
+a.m{background:#1d6b54;color:#fff}p{color:#5b6b62}</style></head>
+<body><h1>פותח את Claude</h1><p id="t">אם הדפדפן שואל, בוחרים "לפתוח את Claude".</p>
+<a class="m" id="app">לפתוח באפליקציה</a><a id="web">לפתוח בדפדפן</a>
+<script>
+// #q=full text, s=optional short text for the desktop app (Windows caps app links at about 2,000 characters)
+const p=new URLSearchParams(location.hash.slice(1)),q=p.get('q')||'',MAX=2000;
+const link=t=>'claude://code/new?q='+encodeURIComponent(t);
+let s=p.get('s')||q;if(link(s).length>MAX){const c=[...s];while(link(c.join('')+'…').length>MAX)c.pop();s=c.join('')+'…';}
+const app=link(s),web='https://claude.ai/code/new?q='+encodeURIComponent(q);
+document.getElementById('app').href=app;document.getElementById('web').href=web;
+const phone=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+if(!q){document.getElementById('t').textContent='הקישור ריק. אפשר לחזור למייל וללחוץ שוב.';}
+else if(phone){location.replace(web);}
+else{let left=false;const seen=()=>{left=true;};
+addEventListener('blur',seen);document.addEventListener('visibilitychange',()=>{if(document.hidden)seen();});
+location.href=app;
+setTimeout(()=>{if(!left&&document.hasFocus())location.replace(web);},5000);}
+</script></body></html>
